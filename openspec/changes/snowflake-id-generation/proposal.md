@@ -2,9 +2,9 @@
 The current URL shortener relies on taking a 7-character substring of `UUID.randomUUID()`. While this allowed rapid MVP development, it is mathematically collision-prone at scale. Replacing this with a Snowflake-style ID generator guarantees uniqueness in distributed systems, and encoding it correctly into Base62 ensures it fits within a short 7-character visual constraint.
 
 ## What Changes
-- Implement a lightweight Snowflake ID generator configured with a recent custom epoch to keep IDs small.
-- Implement a Base62 encoder to convert the 64-bit Snowflake long into a short string path.
-- Update the URL mapping logic to use this new Base62 Snowflake ID instead of UUID substrings.
+- Implement a custom lightweight 41-bit ID generator designed to mimic Snowflake behavior but constrained to fit strictly within a 7-character Base62 string limit.
+- Implement a Base62 encoder to convert the 41-bit ID into a short string path.
+- Update the URL mapping logic to use this new Base62 ID instead of UUID substrings.
 
 ## Capabilities
 

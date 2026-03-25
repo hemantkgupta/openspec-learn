@@ -1,11 +1,11 @@
 ## Context
-The application MVP used `UUID.randomUUID().substring(0, 7)`. While simple, UUID substrings are not guaranteed to be unique and scale poorly. We are introducing a Twitter-Snowflake-inspired 64-bit integer ID generator.
+The application MVP used `UUID.randomUUID().substring(0, 7)`. While simple, UUID substrings are not guaranteed to be unique and scale poorly. A standard Twitter Snowflake is 64 bits, which requires up to 11 characters in Base62. To strictly guarantee our string never exceeds 7 characters, our mathematical maximum is `62^7 - 1`, which is effectively ~41.6 bits. We will design a custom 41-bit generator.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- Implement a 64-bit ID generator consisting of a 41-bit timestamp, 10-bit machine/worker ID, and a 12-bit sequence.
-- Convert the 64-bit IDs into heavily compressed Base62 alphanumeric strings to keep URLs short.
+- Implement a 41-bit ID generator consisting of a 31-bit timestamp (in SECONDS), a 4-bit machine/worker ID, and a 6-bit sequence.
+- Convert the 41-bit integers into perfectly compressed Base62 aliases (max length 7).
 - Fit naturally into the existing `UrlService` without breaking the core Map mechanics.
 
 **Non-Goals:**

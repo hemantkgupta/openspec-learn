@@ -10,12 +10,11 @@ public class UrlServiceTest {
         UrlService urlService = new UrlService();
         String originalUrl = "https://example.com/very/long/path";
         
-        // Test shortUrl generation
         String shortUrl = urlService.shorten(originalUrl);
         assertNotNull(shortUrl);
-        assertEquals(7, shortUrl.length(), "Alias should be exactly 7 characters");
+        assertTrue(shortUrl.length() <= 7, "Alias should be at most 7 characters in Base62 Snowflake");
+        assertFalse(shortUrl.isBlank());
 
-        // Test retrieval
         String retrievedUrl = urlService.getUrl(shortUrl);
         assertEquals(originalUrl, retrievedUrl, "Retrieved URL should match the original");
     }
